@@ -58,4 +58,4 @@ Special thanks to our playtesters, who sat through the entire game and the music
 ## Assets
 ALL GAME ASSETS WERE MADE BY US. MUSIC, TILES, CHARACTERS, GAMEPLAY MECHANIC. EVERYTHING. <br>
 All game assets are protected under `CC BY-NC 4.0`. <br>
-The game is protected under `MIT` License.
+The code is protected under `MIT` License.
