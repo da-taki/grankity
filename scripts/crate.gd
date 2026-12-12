@@ -32,7 +32,6 @@ func _ready() -> void:
 			pit_layer = layer
 
 
-# Savya: order matters here
 func gravity_on(player: Node) -> void:
 	is_side = true
 	if held:
@@ -40,6 +39,13 @@ func gravity_on(player: Node) -> void:
 		pit_layer.update_internals()
 		held = false
 		add_collision_exception_with(player)
+
+
+func gravity_off(player: Node) -> void:
+	is_side = false
+	velocity = Vector2.ZERO
+	pin_y = INF
+	remove_collision_exception_with(player)
 
 
 func _physics_process(delta: float) -> void:

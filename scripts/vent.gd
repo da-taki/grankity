@@ -76,6 +76,10 @@ func gravity_on() -> void:
 	is_on = true
 
 
+func gravity_off() -> void:
+	is_on = on_from_start
+
+
 func _physics_process(_delta: float) -> void:
 	if Engine.is_editor_hint():
 		return

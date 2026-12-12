@@ -15,7 +15,6 @@ func _on_body_entered(body: Node2D) -> void:
 	if body.name == "player" and not carried:
 		body.has_key = true
 		carried = true
-		# Savya: wait for physics
 		set_deferred("monitoring", false)
 		attach.call_deferred(body)
 

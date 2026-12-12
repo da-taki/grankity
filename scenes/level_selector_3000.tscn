@@ -44,3 +44,11 @@ text = "Level 4"
 [node name="level_5" type="Button" parent="VBoxContainer"]
 layout_mode = 2
 text = "Level 5"
+
+[node name="level_6" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+text = "Level 6"
+
+[node name="level_7" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+text = "Level 7"

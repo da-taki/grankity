@@ -14,8 +14,6 @@ func _ready() -> void:
 
 
 func _process(_delta: float) -> void:
-	if player.is_side:
-		queue_free()
-		return
+	visible = not player.is_side # lever brings it back
 
 	timer.texture = timer_sprites[clampi(ceili(player.time_left), 0, 11)]

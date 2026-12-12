@@ -107,6 +107,19 @@ func _physics_process(delta: float) -> void:
 			hit.get_collider().push(-hit.get_normal(), delta)
 
 
+# lever calls this
+func gravity_off() -> void:
+	is_side = false
+	time_left = CRANK_TIME
+	velocity = Vector2.ZERO
+	landing = false
+	set_collision_mask_value(2, true)
+	set_collision_mask_value(3, false)
+	platform_floor_layers = 0
+	get_tree().call_group("crates", "gravity_off", self)
+	get_tree().call_group("vents", "gravity_off")
+
+
 # filled pit turns solid
 func stand_on_crate() -> void:
 	for layer in get_parent().find_children("*", "TileMapLayer", true, false):
@@ -120,12 +133,13 @@ func stand_on_crate() -> void:
 
 func crates_on_head() -> Array:
 	var found := []
-	if not is_side or velocity.y < 0:
+	if velocity.y < 0:
 		return found
 	var ignored := get_collision_exceptions()
+	var touching := -17.0 if is_side else -20.0
 	for crate in get_tree().get_nodes_in_group("crates"):
 		var d: Vector2 = crate.global_position - global_position
-		if abs(d.x) < 26.0 and d.y < -17.0 and d.y > -25.0 and not crate in ignored:
+		if abs(d.x) < 26.0 and d.y < touching and d.y > -25.0 and not crate in ignored:
 			found.append(crate)
 	return found
 
