@@ -11,6 +11,11 @@
 
 # Grankity
 Our official submission to the MFG Gambler's Jam 2026. Grankity is a play on gravity and crank, the two important themes of our game. It's a platformer puzzle game, where for the first 11 seconds there is no gravity, and after 11 seconds gravity comes in! We also have vents, teleport pipes, crates, pits, crates in pits, flying crates, pink vents and cool music!!
+<p align="center">
+  <a href="https://ansus10.itch.io/grankity">
+    <img src="https://img.shields.io/badge/Play%20Our%20Game!-itch.io-FA5C5C?style=for-the-badge&logo=itch.io&logoColor=white" alt="Play grankity on itch.io" />
+  </a>
+</p>
 
 ## Authors
 - [@TakisTaco](https://github.com/da-taki) (aka da-taki)
