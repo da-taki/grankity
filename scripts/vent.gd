@@ -31,6 +31,7 @@ const OPPOSITE = { Blow.LEFT: Blow.RIGHT, Blow.RIGHT: Blow.LEFT, Blow.UP: Blow.D
 
 var is_on := false
 var air_tiles: Array[AnimatedSprite2D] = []
+var hum: AudioStreamPlayer2D
 
 @onready var air: Area2D = $air
 @onready var air_shape: CollisionShape2D = $air/CollisionShape2D
@@ -48,6 +49,13 @@ func _ready() -> void:
 	add_to_group("vents")
 	is_on = on_from_start
 	air_shape.shape = air_shape.shape.duplicate()
+
+	# louder up close
+	hum = AudioStreamPlayer2D.new()
+	hum.stream = load("res://Assets/sfx/vent.wav")
+	hum.volume_db = 8.0
+	hum.max_distance = 260.0
+	add_child(hum)
 
 	var frames := SpriteFrames.new()
 	for i in 4:
@@ -104,6 +112,9 @@ func _physics_process(_delta: float) -> void:
 	for i in air_tiles.size():
 		air_tiles[i].visible = (i + 1) * 32.0 < length - 8.0
 	air_shape.disabled = length <= 0.0
+	var blowing := length > 40.0 # crate on top = quiet
+	if hum.playing != blowing:
+		hum.playing = blowing
 	if length <= 0.0:
 		return
 	air_shape.shape.size = Vector2(length, 28.0) if dir.x != 0 else Vector2(28.0, length)

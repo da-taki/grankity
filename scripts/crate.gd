@@ -83,6 +83,7 @@ func _physics_process(delta: float) -> void:
 			global_position = cell_centre
 			pit_layer.set_cell(cell, filled_tile(), Vector2i.ZERO)
 			held = true
+			Sfx.play("crate_fall")
 			held_cell = cell
 		else:
 			pass # just floating
@@ -105,10 +106,13 @@ func _physics_process(delta: float) -> void:
 	if wind.y > 0:
 		velocity.y = max(velocity.y, wind.y)
 	wind = Vector2.ZERO
+	var fall_speed := velocity.y
 	move_and_slide()
 
 	if blown:
 		return
+	if is_on_floor() and fall_speed > 150.0 and not in_pit:
+		Sfx.play("crate_fall")
 	if at_bottom and global_position.y >= cell_centre.y:
 		fill(cell)
 	elif in_pit and is_on_floor():
@@ -122,6 +126,7 @@ func filled_tile() -> int:
 
 
 func fill(cell: Vector2i) -> void:
+	Sfx.play("crate_fall")
 	pit_layer.set_cell(cell, filled_tile(), Vector2i.ZERO)
 	queue_free()
 

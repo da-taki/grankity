@@ -89,6 +89,7 @@ func _physics_process(delta: float) -> void:
 
 	apply_wind()
 	var was_in_air := is_side and not is_on_floor()
+	var fall_speed := velocity.y
 	# crate on head pins you
 	var on_head := crates_on_head()
 	for crate in on_head:
@@ -98,13 +99,18 @@ func _physics_process(delta: float) -> void:
 		remove_collision_exception_with(crate)
 	wind = Vector2.ZERO
 	animate(was_in_air)
+	footsteps(was_in_air, fall_speed)
 
 	for i in get_slide_collision_count():
 		var hit := get_slide_collision(i)
 		if hit.get_collider().is_in_group("crates"):
 			if is_side and abs(hit.get_normal().x) < 0.5:
 				continue # no pushing from above
-			hit.get_collider().push(-hit.get_normal(), delta)
+			var crate := hit.get_collider()
+			var before: Vector2 = crate.global_position
+			crate.push(-hit.get_normal(), delta)
+			if crate.global_position.distance_to(before) > 0.2: # not against a wall
+				Sfx.keep("crate_push")
 
 
 # lever calls this
@@ -187,6 +193,15 @@ func animate(was_in_air: bool) -> void:
 		play_anim("side_walk" + side)
 	else:
 		play_anim("side_idle" + side)
+
+
+func footsteps(was_in_air: bool, fall_speed: float) -> void:
+	if was_in_air and is_on_floor() and fall_speed > 150.0:
+		Sfx.play("land")
+	if is_side and not is_on_floor():
+		return
+	if sprite.animation.contains("walk"):
+		Sfx.keep("walking")
 
 
 func play_anim(anim: String) -> void:

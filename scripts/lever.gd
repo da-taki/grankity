@@ -18,6 +18,7 @@ func _physics_process(_delta: float) -> void:
 	if player and Input.is_action_just_pressed("ui_down"):
 		pulled = true # works once
 		sprite.play("pull")
+		Sfx.play("lever")
 		player.gravity_off()
 
 
