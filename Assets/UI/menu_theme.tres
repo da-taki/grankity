@@ -1,0 +1,52 @@
+[gd_resource type="Theme" format=3]
+
+[sub_resource type="StyleBoxFlat" id="normal"]
+content_margin_left = 16.0
+content_margin_top = 5.0
+content_margin_right = 16.0
+content_margin_bottom = 5.0
+bg_color = Color(0.231, 0.149, 0.133, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.353, 0.227, 0.188, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="hover"]
+content_margin_left = 16.0
+content_margin_top = 5.0
+content_margin_right = 16.0
+content_margin_bottom = 5.0
+bg_color = Color(0.353, 0.227, 0.188, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.788, 0.573, 0.231, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="pressed"]
+content_margin_left = 16.0
+content_margin_top = 5.0
+content_margin_right = 16.0
+content_margin_bottom = 5.0
+bg_color = Color(0.165, 0.102, 0.090, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.788, 0.573, 0.231, 1)
+anti_aliasing = false
+
+[resource]
+Button/colors/font_color = Color(0.910, 0.863, 0.839, 1)
+Button/colors/font_hover_color = Color(0.949, 0.780, 0.400, 1)
+Button/colors/font_focus_color = Color(0.949, 0.780, 0.400, 1)
+Button/colors/font_pressed_color = Color(0.788, 0.573, 0.231, 1)
+Button/colors/font_hover_pressed_color = Color(0.788, 0.573, 0.231, 1)
+Button/styles/normal = SubResource("normal")
+Button/styles/hover = SubResource("hover")
+Button/styles/pressed = SubResource("pressed")
+Button/styles/focus = SubResource("hover")
+VBoxContainer/constants/separation = 6

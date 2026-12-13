@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://b88h8an3indlv"]
 
 [ext_resource type="Script" uid="uid://8lpsc2wbh5qy" path="res://scripts/pause.gd" id="1_f1d2v"]
+[ext_resource type="Theme" path="res://Assets/UI/menu_theme.tres" id="m_theme"]
+[ext_resource type="SpriteFrames" path="res://Assets/UI/cog/cog_frames.tres" id="m_cog"]
 
 [node name="pause" type="CanvasLayer" unique_id=81555250]
 process_mode = 3
@@ -13,7 +15,21 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.011764706, 0.011764706, 0.011764706, 0.5882353)
+color = Color(0.055, 0.039, 0.039, 0.8)
+
+[node name="top" type="Control" parent="."]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+
+[node name="cog" type="AnimatedSprite2D" parent="top"]
+position = Vector2(0, -122)
+scale = Vector2(2, 2)
+sprite_frames = ExtResource("m_cog")
+animation = &"spin"
+autoplay = "spin"
 
 [node name="box" type="VBoxContainer" parent="." unique_id=2000055212]
 anchors_preset = 8
@@ -27,6 +43,7 @@ offset_right = 20.0
 offset_bottom = 20.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("m_theme")
 
 [node name="resume" type="Button" parent="box" unique_id=331462227]
 layout_mode = 2

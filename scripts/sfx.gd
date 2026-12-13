@@ -3,11 +3,11 @@ extends Node
 
 # sound, volume
 const SOUNDS = {
-	"walking": [preload("res://Assets/sfx/walking.wav"), -5.0],
-	"land": [preload("res://Assets/sfx/fall.wav"), -5.0],
-	"crate_fall": [preload("res://Assets/sfx/crate_fall.wav"), 5.0],
-	"crate_push": [preload("res://Assets/sfx/crate_push.wav"), 7.0], # recorded super quiet
-	"lever": [preload("res://Assets/sfx/lever.wav"), -4.0],
+	"walking": [preload("res://Assets/sfx/walking.wav"), -11.0],
+	"land": [preload("res://Assets/sfx/fall.wav"), -13.0],
+	"crate_fall": [preload("res://Assets/sfx/crate_fall.wav"), -2.0],
+	"crate_push": [preload("res://Assets/sfx/crate_push.wav"), -1.0], # recorded super quiet
+	"lever": [preload("res://Assets/sfx/lever.wav"), -11.0],
 }
 
 var players := {}

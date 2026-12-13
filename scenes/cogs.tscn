@@ -1,0 +1,82 @@
+[gd_scene format=3]
+
+[ext_resource type="SpriteFrames" path="res://Assets/UI/cog/cog_frames.tres" id="1_cog"]
+
+[node name="cogs" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="left" type="Control" parent="."]
+layout_mode = 1
+anchor_left = 0.0
+anchor_top = 1.0
+anchor_right = 0.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="big" type="AnimatedSprite2D" parent="left"]
+modulate = Color(0.46, 0.44, 0.42, 1)
+position = Vector2(10, -60)
+scale = Vector2(8, 8)
+sprite_frames = ExtResource("1_cog")
+animation = &"spin"
+autoplay = "spin"
+speed_scale = 0.5
+
+[node name="small" type="AnimatedSprite2D" parent="left"]
+modulate = Color(0.46, 0.32, 0.3, 1)
+position = Vector2(150, -42)
+scale = Vector2(4, 4)
+sprite_frames = ExtResource("1_cog")
+animation = &"spin"
+autoplay = "spin"
+speed_scale = -1.0
+
+[node name="right" type="Control" parent="."]
+layout_mode = 1
+anchor_left = 1.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 0.0
+mouse_filter = 2
+
+[node name="big" type="AnimatedSprite2D" parent="right"]
+modulate = Color(0.46, 0.32, 0.3, 1)
+position = Vector2(0, 70)
+scale = Vector2(7, 7)
+sprite_frames = ExtResource("1_cog")
+animation = &"spin"
+autoplay = "spin"
+speed_scale = -0.5
+
+[node name="small" type="AnimatedSprite2D" parent="right"]
+modulate = Color(0.27, 0.35, 1, 1)
+position = Vector2(-148, 30)
+scale = Vector2(3, 3)
+sprite_frames = ExtResource("1_cog")
+animation = &"spin"
+autoplay = "spin"
+speed_scale = 1.0
+
+[node name="ground" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -36.0
+mouse_filter = 2
+color = Color(0.231, 0.149, 0.133, 1)
+
+[node name="edge" type="ColorRect" parent="ground"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.353, 0.227, 0.188, 1)
